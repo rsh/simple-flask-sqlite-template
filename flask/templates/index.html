@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">People Directory</h1>
+    
+    {% if people %}
+        <ul>
+            {% for person in people %}
+            <li><strong>{{ person.first_name }} {{ person.last_name }}</strong>
+                <ul>
+                    <li>Age: {{ person.age }}</li>
+                    <li>ID: {{ person.id }}</li>
+                    {% if person.created_at %}
+                    <li>Created: {{ person.created_at.strftime('%Y-%m-%d') }}</li>
+                    {% endif %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info">
+            <h4>No people available</h4>
+            <p>There are currently no people in the database. Run the seed script to populate some sample data.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
